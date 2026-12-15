@@ -1,0 +1,14 @@
+{
+  "name": "PowerSaathi - Offline Home Inverter Interpreter",
+  "short_name": "PowerSaathi",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#071521",
+  "theme_color": "#081522",
+  "description": "A phone-first concept prototype for interpreting supported conventional home inverter alerts.",
+  "icons": [
+    { "src": "icons/powersaathi-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/powersaathi-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#081522" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="apple-touch-icon" href="icons/powersaathi-192.png" />
+  <meta name="description" content="PowerSaathi is a mobile-first concept prototype for interpreting conventional home inverter alerts." />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <title>PowerSaathi — Inverter Interpreter</title>
+  <style>
+    :root{--bg:#071521;--panel:#0d2030;--panel2:#10283a;--line:rgba(190,220,232,.13);--text:#eef6f7;--muted:#9ab0ba;--mint:#b8f36a;--cyan:#63d8d0;--amber:#ffc66d;--red:#ff7777;--radius:22px;--shadow:0 22px 55px rgba(0,0,0,.28)}
+    *{box-sizing:border-box}html{background:var(--bg);scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 85% -5%,rgba(65,157,161,.18),transparent 33%),linear-gradient(160deg,#081724,#06111c 72%);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+    button,input,select{font:inherit}button{cursor:pointer}a{color:inherit}
+    .app{max-width:520px;margin:0 auto;min-height:100vh;padding:22px 18px 112px;position:relative}
+    .top{display:flex;align-items:center;justify-content:space-between;margin:5px 2px 22px}.brand{display:flex;align-items:center;gap:11px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,var(--mint),#74d4b8);display:grid;place-items:center;color:#0b1a22;font-weight:950;font-size:19px;box-shadow:0 8px 22px rgba(184,243,106,.15)}.brand-name{font-size:15px;font-weight:850;letter-spacing:.13em}.brand-sub{font-size:9px;letter-spacing:.19em;color:var(--muted);margin-top:3px}.mode{font-size:10px;letter-spacing:.12em;font-weight:800;color:var(--mint);border:1px solid rgba(184,243,106,.25);padding:8px 10px;border-radius:99px;background:rgba(184,243,106,.07)}
+    .eyebrow{color:var(--mint);font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:850}.hero{padding:22px 20px 20px;border:1px solid var(--line);border-radius:27px;background:linear-gradient(140deg,rgba(22,53,68,.96),rgba(11,30,45,.95));box-shadow:var(--shadow);position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:210px;height:210px;border:1px solid rgba(184,243,106,.12);border-radius:50%;right:-94px;top:-97px;box-shadow:0 0 0 23px rgba(184,243,106,.025),0 0 0 50px rgba(184,243,106,.02)}.hero h1{font-size:31px;line-height:1.08;letter-spacing:-.04em;margin:12px 0 11px;max-width:360px}.hero p{margin:0;color:#b7c9ce;font-size:13px;line-height:1.6;max-width:340px}.hero .actions{display:flex;gap:10px;margin-top:21px;flex-wrap:wrap;position:relative;z-index:1}
+    .btn{border:0;border-radius:14px;padding:13px 15px;font-weight:800;font-size:12px;transition:transform .16s ease,filter .16s ease}.btn:active{transform:scale(.98)}.primary{background:var(--mint);color:#102019;box-shadow:0 7px 20px rgba(184,243,106,.17)}.secondary{background:rgba(255,255,255,.055);border:1px solid var(--line);color:var(--text)}.quiet{background:transparent;border:1px solid var(--line);color:var(--muted)}.danger{background:rgba(255,119,119,.12);border:1px solid rgba(255,119,119,.25);color:#ffaaaa}
+    .section-head{display:flex;justify-content:space-between;align-items:end;margin:24px 2px 12px}.section-head h2{font-size:16px;margin:0;letter-spacing:-.02em}.section-head span{color:var(--muted);font-size:10px}
+    .device-card{padding:17px;border-radius:21px;background:rgba(15,35,50,.9);border:1px solid var(--line);display:flex;align-items:center;gap:14px}.device-icon{width:58px;height:65px;border-radius:15px;background:linear-gradient(160deg,#244c53,#142c3c);border:1px solid rgba(99,216,208,.22);display:grid;place-items:center;flex:none}.device-icon svg{width:32px}.device-info{min-width:0;flex:1}.device-title{font-size:13px;font-weight:800}.device-meta{font-size:10px;color:var(--muted);margin-top:4px}.pill{display:inline-flex;align-items:center;gap:5px;border:1px solid rgba(99,216,208,.25);border-radius:99px;padding:5px 8px;color:var(--cyan);font-size:9px;font-weight:800;margin-top:8px}.dot{width:5px;height:5px;background:var(--cyan);border-radius:50%}
+    .feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.feature{border:1px solid var(--line);background:rgba(13,32,48,.85);border-radius:18px;padding:15px;min-height:105px}.feature-icon{font-size:19px}.feature b{display:block;font-size:12px;margin-top:11px}.feature small{color:var(--muted);font-size:10px;line-height:1.45;display:block;margin-top:4px}
+    .bottom-nav{position:fixed;z-index:10;bottom:0;left:50%;transform:translateX(-50%);width:min(520px,100%);padding:11px 18px calc(11px + env(safe-area-inset-bottom));background:rgba(5,16,27,.94);backdrop-filter:blur(18px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.nav-item{border:0;background:transparent;color:#78909b;padding:8px 4px;border-radius:13px;font-size:10px;font-weight:750}.nav-item .ni{font-size:17px;display:block;margin-bottom:4px}.nav-item.active{background:rgba(184,243,106,.1);color:var(--mint)}
+    .page{display:none}.page.active{display:block;animation:rise .28s ease}@keyframes rise{from{opacity:.3;transform:translateY(8px)}to{opacity:1;transform:none}}
+    .page-title{font-size:25px;letter-spacing:-.04em;margin:7px 0 5px}.page-sub{font-size:12px;line-height:1.6;color:var(--muted);margin:0 0 18px}.step{padding:16px;border-radius:20px;border:1px solid var(--line);background:rgba(14,34,49,.9);margin-bottom:12px}.step-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.step-num{font-size:9px;color:var(--mint);letter-spacing:.17em;font-weight:900}.step h3{font-size:13px;margin:5px 0 0}.step-desc{font-size:10px;color:var(--muted);line-height:1.5;margin:8px 0 12px}.field-label{display:block;color:#c3d1d6;font-size:10px;font-weight:750;margin:10px 0 6px}.field,select{width:100%;color:var(--text);background:#081a28;border:1px solid rgba(190,220,232,.17);border-radius:12px;padding:12px;font-size:12px;outline:none}.field:focus,select:focus{border-color:rgba(184,243,106,.7)}.field::placeholder{color:#607984}.row{display:flex;gap:9px}.row>*{flex:1;min-width:0}.micro-actions{display:flex;flex-wrap:wrap;gap:8px}.micro-actions .btn{font-size:10px;padding:11px 12px}.filebox{display:flex;align-items:center;justify-content:center;text-align:center;min-height:88px;border:1px dashed rgba(99,216,208,.35);border-radius:14px;background:rgba(99,216,208,.04);color:#b8ccd0;font-size:11px;padding:12px}.preview{display:none;width:100%;max-height:180px;object-fit:contain;border-radius:13px;margin-top:10px;background:#07131d}.wave{height:64px;background:#071722;border:1px solid var(--line);border-radius:13px;margin-top:11px;overflow:hidden;display:flex;align-items:center;padding:0 10px;gap:3px}.wave i{display:block;width:4px;border-radius:8px;background:linear-gradient(180deg,var(--mint),var(--cyan));opacity:.9;min-height:4px;flex:1}.statusline{font-size:10px;color:var(--muted);margin-top:9px;line-height:1.5}.result{display:none;padding:17px;border-radius:20px;border:1px solid rgba(184,243,106,.27);background:linear-gradient(145deg,rgba(36,67,55,.55),rgba(13,35,47,.96));margin-top:13px}.result.show{display:block;animation:rise .28s ease}.result-tag{color:var(--mint);font-size:9px;letter-spacing:.16em;font-weight:900}.result h3{font-size:18px;letter-spacing:-.03em;margin:8px 0}.result p{font-size:11px;line-height:1.6;color:#c4d4d5;margin:0}.result ul{padding-left:17px;color:#d6e2e2;font-size:10px;line-height:1.7}.warn{border:1px solid rgba(255,198,109,.24);background:rgba(255,198,109,.07);color:#f6d7a6;border-radius:13px;padding:11px;font-size:10px;line-height:1.5;margin-top:12px}.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+    .history-item{padding:14px;border:1px solid var(--line);background:rgba(13,32,48,.85);border-radius:16px;margin-bottom:9px}.history-head{display:flex;justify-content:space-between;gap:10px}.history-head b{font-size:12px}.history-head span{font-size:9px;color:var(--muted)}.history-item p{font-size:10px;color:var(--muted);margin:7px 0 0;line-height:1.5}.empty{padding:24px 16px;text-align:center;border:1px dashed var(--line);border-radius:18px;color:var(--muted);font-size:11px;line-height:1.6}
+    .footer-note{text-align:center;color:#657d88;font-size:9px;line-height:1.5;margin:24px 8px 0}.toast{position:fixed;bottom:92px;left:50%;transform:translate(-50%,12px);background:#e9f7dd;color:#10251b;border-radius:12px;padding:10px 14px;font-size:11px;font-weight:800;opacity:0;pointer-events:none;transition:.2s;z-index:20;box-shadow:var(--shadow);max-width:88%;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}
+    @media(min-width:600px){body{padding:20px 0}.app{border:1px solid var(--line);border-radius:30px;overflow:hidden;box-shadow:0 30px 100px rgba(0,0,0,.35);min-height:calc(100vh - 40px)}.bottom-nav{bottom:20px;border-radius:0 0 30px 30px}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand"><div class="logo">P</div><div><div class="brand-name">POWER<span style="color:var(--mint)">SAATHI</span></div><div class="brand-sub">HOME INVERTER INTERPRETER</div></div></div>
+    <div class="mode">● LOCAL DEMO</div>
+  </header>
+
+  <main>
+    <section class="page active" id="homePage">
+      <div class="hero">
+        <div class="eyebrow">A clearer answer when the inverter beeps</div>
+        <h1>Your inverter speaks in signals. We make them understandable.</h1>
+        <p>Capture a display code or alarm pattern, match it to a verified model guide, and get a plain-language next step — without connecting the inverter to the internet.</p>
+        <div class="actions"><button class="btn primary" id="startBtn">Start an inspection ↗</button><button class="btn secondary" id="sampleBtn">▶ Run sample demo</button></div>
+      </div>
+      <div class="section-head"><h2>Selected device</h2><span>Prototype profile</span></div>
+      <div class="device-card">
+        <div class="device-icon"><svg viewBox="0 0 40 56" fill="none"><rect x="4" y="2" width="32" height="52" rx="5" stroke="#B8F36A" stroke-width="1.5"/><rect x="9" y="8" width="22" height="12" rx="2" fill="#0A1722" stroke="#63D8D0"/><path d="M18 11h4M20 9v5" stroke="#B8F36A" stroke-width="1.5" stroke-linecap="round"/><circle cx="13" cy="28" r="2" fill="#B8F36A"/><circle cx="20" cy="28" r="2" fill="#FFC66D"/><circle cx="27" cy="28" r="2" fill="#63D8D0"/><path d="M13 37h14M13 42h14" stroke="#55717C" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+        <div class="device-info"><div class="device-title">Conventional home inverter</div><div class="device-meta">Demo profile A · synthetic reference pack</div><div class="pill"><span class="dot"></span> Ready for guided test</div></div>
+      </div>
+      <div class="section-head"><h2>Built around your phone</h2><span>Not another dashboard</span></div>
+      <div class="feature-grid">
+        <div class="feature"><div class="feature-icon">▣</div><b>Camera</b><small>Capture display codes, indicator states and model labels.</small></div>
+        <div class="feature"><div class="feature-icon">◖))</div><b>Microphone</b><small>Record a short alarm sample and extract its pattern.</small></div>
+        <div class="feature"><div class="feature-icon">◈</div><b>On-device AI</b><small>Read supported signals and retrieve the right model guide.</small></div>
+        <div class="feature"><div class="feature-icon">⌁</div><b>Offline knowledge</b><small>Keep verified reference packs and inspection history on the phone.</small></div>
+      </div>
+      <div class="warn"><b>Prototype honesty:</b> This demo uses a synthetic test profile. It demonstrates the mobile workflow and sample signal handling; it is not connected to a real inverter and does not provide a real fault diagnosis.</div>
+    </section>
+
+    <section class="page" id="inspectPage">
+      <div class="eyebrow">Guided inspection · 01 / 03</div>
+      <h1 class="page-title">Read the signal, not just the light.</h1>
+      <p class="page-sub">A short, evidence-led inspection. If the model or signal is not supported, PowerSaathi should say “not recognised” — never guess.</p>
+      <div class="step">
+        <div class="step-top"><div><div class="step-num">STEP 01</div><h3>Identify the inverter</h3></div><span class="pill">● Demo pack</span></div>
+        <div class="step-desc">Choose a reference profile for this demonstration. In a real build, the model would be confirmed from the nameplate and a verified manual.</div>
+        <label class="field-label" for="model">Reference profile</label>
+        <select id="model"><option value="demoA">Demo profile A · Synthetic test unit</option><option value="unknown">Model not identified</option></select>
+      </div>
+      <div class="step">
+        <div class="step-top"><div><div class="step-num">STEP 02</div><h3>Capture the display or indicator</h3></div><span style="font-size:10px;color:var(--muted)">Camera / gallery</span></div>
+        <div class="step-desc">Take a photo of the inverter display or status LEDs. Confirm any visible code below.</div>
+        <label class="filebox" for="photoInput"><span>▣ &nbsp; Tap to take or choose a photo<br><small style="color:#718c96">Camera access depends on your browser</small></span></label>
+        <input id="photoInput" type="file" accept="image/*" capture="environment" hidden />
+        <img id="photoPreview" class="preview" alt="Captured inverter indicator preview" />
+        <label class="field-label" for="displayCode">Visible code / indicator note</label>
+        <input class="field mono" id="displayCode" placeholder="e.g. A-02 or amber status light" value="A-02" />
+      </div>
+      <div class="step">
+        <div class="step-top"><div><div class="step-num">STEP 03</div><h3>Listen to the alarm</h3></div><span style="font-size:10px;color:var(--muted)">Microphone / test sample</span></div>
+        <div class="step-desc">Use the synthetic sample to preview the workflow, or record a short sound. A production model would classify labelled alarm patterns.</div>
+        <div class="micro-actions"><button class="btn secondary" id="beepBtn">▶ Generate test pattern</button><button class="btn quiet" id="micBtn">◉ Record 4 seconds</button></div>
+        <div class="wave" id="wave"><i style="height:7%"></i><i style="height:12%"></i><i style="height:6%"></i><i style="height:16%"></i><i style="height:7%"></i><i style="height:9%"></i><i style="height:5%"></i><i style="height:13%"></i><i style="height:8%"></i><i style="height:6%"></i><i style="height:10%"></i><i style="height:5%"></i><i style="height:8%"></i><i style="height:7%"></i><i style="height:9%"></i><i style="height:6%"></i><i style="height:12%"></i><i style="height:6%"></i><i style="height:8%"></i><i style="height:7%"></i></div>
+        <div class="statusline" id="audioStatus">No audio sample captured yet.</div>
+      </div>
+      <button class="btn primary" style="width:100%;padding:15px" id="analyseBtn">Analyse demo evidence ↗</button>
+      <div class="result" id="result">
+        <div class="result-tag">DEMO REFERENCE MATCH · PS-T02</div>
+        <h3>Attention signal recognised</h3>
+        <p>The synthetic reference pack associates this sample with a non-specific attention state. It does not identify a confirmed electrical fault.</p>
+        <ul><li>Observed evidence: display note <b id="resultCode">A-02</b> + <b id="resultAudio">3 short test pulses</b>.</li><li>Confidence is intentionally not shown: the sample is not a trained diagnostic model.</li><li>Next step: check the exact inverter's official manual. If the alert persists, contact a qualified service technician.</li></ul>
+        <div class="warn">Do not open the inverter or battery enclosure. Do not touch exposed terminals or wiring. Stop using the equipment and seek qualified help if you notice smoke, burning smell, sparks, swelling or unusual heat.</div>
+        <div class="micro-actions" style="margin-top:13px"><button class="btn primary" id="reportBtn">Create technician note</button><button class="btn secondary" id="resetBtn">New inspection</button></div>
+      </div>
+      <div class="result" id="report" style="border-color:rgba(99,216,208,.3);background:rgba(10,35,47,.96)">
+        <div class="result-tag" style="color:var(--cyan)">TECHNICIAN HANDOFF · LOCAL</div>
+        <h3>Inspection note ready</h3>
+        <p id="reportText" class="mono" style="white-space:pre-wrap"></p>
+        <div class="micro-actions" style="margin-top:12px"><button class="btn secondary" id="copyReport">Copy note</button><button class="btn quiet" id="saveReport">Save to history</button></div>
+      </div>
+    </section>
+
+    <section class="page" id="historyPage">
+      <div class="eyebrow">Private device history</div>
+      <h1 class="page-title">Every inspection, in one place.</h1>
+      <p class="page-sub">Saved locally in this browser for the demo. A production app would keep the homeowner's records on-device and allow an explicit export.</p>
+      <div id="historyList"></div>
+      <div class="micro-actions" style="margin-top:13px"><button class="btn secondary" id="exportHistory">Export history</button><button class="btn quiet" id="clearHistory">Clear local history</button></div>
+      <div class="warn">History entries are demo records only. They are not evidence of a real inverter fault or service visit.</div>
+    </section>
+  </main>
+  <p class="footer-note">POWER SAATHI · CONCEPT PROTOTYPE<br>Camera and microphone are used only when you initiate a capture. Demo records remain in this browser.</p>
+</div>
+<nav class="bottom-nav" aria-label="Main navigation">
+  <button class="nav-item active" data-page="homePage"><span class="ni">⌂</span>Home</button>
+  <button class="nav-item" data-page="inspectPage"><span class="ni">◎</span>Inspect</button>
+  <button class="nav-item" data-page="historyPage"><span class="ni">▤</span>History</button>
+</nav>
+<div class="toast" id="toast"></div>
+<script>
+(() => {
+ const $ = id => document.getElementById(id);
+ let audioEvidence = null, photoData = null, lastReport = '', stream = null;
+ const toast = msg => { const t=$('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2200); };
+ const navigate = page => { document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===page)); document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.page===page)); if(page==='historyPage') renderHistory(); window.scrollTo({top:0,behavior:'smooth'}); };
+ document.querySelectorAll('.nav-item').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.page)));
+ $('startBtn').onclick = () => navigate('inspectPage');
+ $('sampleBtn').onclick = () => { navigate('inspectPage'); runSynthetic(); setTimeout(analyse,250); };
+ $('photoInput').addEventListener('change',e=>{ const f=e.target.files?.[0]; if(!f)return; photoData=f.name; const url=URL.createObjectURL(f); $('photoPreview').src=url; $('photoPreview').style.display='block'; toast('Photo attached. Confirm the visible code manually.'); });
+ function drawWave(levels){ const w=$('wave'); w.innerHTML=''; levels.forEach(h=>{const i=document.createElement('i');i.style.height=Math.max(4,Math.min(100,h))+'%';w.appendChild(i);}); }
+ function runSynthetic(){ audioEvidence={kind:'synthetic',label:'3 short test pulses',pulses:3,source:'generated demo pattern'}; const levels=Array.from({length:48},(_,i)=>{let p=i%16;return (p===2||p===3||p===7||p===8||p===12||p===13)?72+Math.random()*25:5+Math.random()*12;}); drawWave(levels); $('audioStatus').textContent='Synthetic test pattern loaded · 3 short pulses · generated inside the prototype (not recorded from an inverter).'; toast('Synthetic alarm pattern loaded.'); }
+ $('beepBtn').onclick = runSynthetic;
+ $('micBtn').onclick = async()=>{ try { if(!navigator.mediaDevices?.getUserMedia) throw new Error('Microphone capture needs an HTTPS or localhost page and browser support.'); stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}}); const ctx=new (window.AudioContext||window.webkitAudioContext)(); const src=ctx.createMediaStreamSource(stream); const analyser=ctx.createAnalyser(); analyser.fftSize=1024; src.connect(analyser); const data=new Uint8Array(analyser.frequencyBinCount); const levels=[]; const start=performance.now(); $('audioStatus').textContent='Listening for 4 seconds… keep the phone at a safe distance from the inverter.'; const timer=setInterval(()=>{analyser.getByteTimeDomainData(data);let sum=0;for(let i=0;i<data.length;i++){const v=(data[i]-128)/128;sum+=v*v;}levels.push(Math.sqrt(sum/data.length));},80); setTimeout(()=>{clearInterval(timer);stream.getTracks().forEach(t=>t.stop());ctx.close();const max=Math.max(...levels,0);const avg=levels.reduce((a,b)=>a+b,0)/(levels.length||1);const thr=Math.max(avg*1.8,avg+0.018);let active=0,on=false;for(const v of levels){if(v>thr&&!on){active++;on=true;}else if(v<=thr)on=false;}audioEvidence={kind:'mic',label:'microphone sample captured',pulses:active,source:'live microphone',rms:avg,max};drawWave(levels.map(v=>Math.min(100,v*800)));$('audioStatus').textContent=`Microphone sample captured · ${levels.length} windows · ${active} coarse sound bursts detected. This is signal measurement only, not a fault classification.`;toast('Audio capture complete.');},4000); } catch(err){$('audioStatus').textContent=err.message;toast('Microphone unavailable; use the generated test pattern.');} };
+ function analyse(){ if(!audioEvidence)runSynthetic(); const model=$('model').value; const code=$('displayCode').value.trim()||'No code entered'; $('resultCode').textContent=code; $('resultAudio').textContent=audioEvidence.kind==='synthetic'?'3 short test pulses':`${audioEvidence.pulses} coarse sound bursts in a 4-second sample`; const isDemo=model==='demoA' && audioEvidence.kind==='synthetic'; $('result').classList.add('show'); $('report').classList.remove('show'); if(!isDemo){$('result').querySelector('.result-tag').textContent='NO VERIFIED MATCH · HUMAN REVIEW';$('result h3').textContent='Signal captured — not recognised';$('result p').textContent='The selected model or live audio does not have a verified reference mapping in this prototype. PowerSaathi should not infer a fault from an unsupported pattern.';} else {$('result').querySelector('.result-tag').textContent='DEMO REFERENCE MATCH · PS-T02';$('result h3').textContent='Attention signal recognised';$('result p').textContent='The synthetic reference pack associates this sample with a non-specific attention state. It does not identify a confirmed electrical fault.';} $('result').scrollIntoView({behavior:'smooth',block:'nearest'}); }
+ $('analyseBtn').onclick=analyse;
+ $('resetBtn').onclick=()=>{audioEvidence=null;$('result').classList.remove('show');$('report').classList.remove('show');$('audioStatus').textContent='No audio sample captured yet.';toast('Ready for a new inspection.');};
+ $('reportBtn').onclick=()=>{const lines=[`POWER SAATHI — DEMO INSPECTION NOTE`,`Date: ${new Date().toLocaleString()}`,`Device: Conventional home inverter · ${$('model').value==='demoA'?'Demo profile A':'Model not identified'}`,`Visible note: ${$('displayCode').value.trim()||'Not provided'}`,`Audio evidence: ${audioEvidence?.label||'Not captured'}`,`Source: ${audioEvidence?.source||'None'}`,`Photo attached: ${photoData||'No'}`,``,`Important: Prototype sample only. No real inverter diagnosis has been performed.`, `Recommended next step: verify against the exact manufacturer's manual; contact a qualified technician if the alert persists.`,`Safety: Do not open the inverter or battery enclosure.`]; lastReport=lines.join('\n');$('reportText').textContent=lastReport;$('report').classList.add('show');$('report').scrollIntoView({behavior:'smooth',block:'nearest'});};
+ $('copyReport').onclick=async()=>{try{await navigator.clipboard.writeText(lastReport);toast('Technician note copied.');}catch{toast('Clipboard unavailable in this browser.');}};
+ $('saveReport').onclick=()=>{const arr=JSON.parse(localStorage.getItem('ps_history')||'[]');arr.unshift({date:new Date().toISOString(),title:$('displayCode').value.trim()||'Unlabelled signal',body:lastReport});localStorage.setItem('ps_history',JSON.stringify(arr.slice(0,25)));toast('Saved on this device.');navigate('historyPage');};
+ function renderHistory(){const arr=JSON.parse(localStorage.getItem('ps_history')||'[]');const box=$('historyList');box.innerHTML='';if(!arr.length){box.innerHTML='<div class="empty">No inspections saved yet.<br>Run the demo and create a technician note to see a local history entry.</div>';return;}arr.forEach(it=>{const d=document.createElement('div');d.className='history-item';const when=new Date(it.date).toLocaleString();d.innerHTML=`<div class="history-head"><b>${escapeHtml(it.title)}</b><span>${escapeHtml(when)}</span></div><p>${escapeHtml(it.body.split('\n').slice(1,5).join(' · '))}</p>`;box.appendChild(d);});}
+ function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+ $('exportHistory').onclick=()=>{const arr=localStorage.getItem('ps_history')||'[]';const blob=new Blob([JSON.stringify(JSON.parse(arr),null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='powersaathi-demo-history.json';a.click();URL.revokeObjectURL(a.href);};
+ $('clearHistory').onclick=()=>{if(confirm('Clear the demo history stored in this browser?')){localStorage.removeItem('ps_history');renderHistory();toast('Local demo history cleared.');}};
+ if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(()=>{});
+})();
+</script>
+</body>
+</html>
